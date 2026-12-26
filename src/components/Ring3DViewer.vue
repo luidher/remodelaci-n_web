@@ -5,11 +5,12 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import { RotateCw, Pause, Play, ZoomIn, ZoomOut, RotateCcw } from 'lucide-vue-next'
 import { loadNormalizedRingModel, applyRingMaterials } from '../utils/ringModelLoader.js'
+import { publicAssetUrl } from '../utils/publicAssetUrl.js'
 
 const props = defineProps({
   modelUrl: {
     type: String,
-    default: '/models/jewelry.glb'
+    default: () => publicAssetUrl('models/jewelry.glb')
   },
   metalId: {
     type: String,

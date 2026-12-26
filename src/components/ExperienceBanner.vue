@@ -1,5 +1,6 @@
 <script setup>
 import { RotateCw } from 'lucide-vue-next'
+import { publicAssetUrl } from '../utils/publicAssetUrl.js'
 
 const emit = defineEmits(['open-studio'])
 </script>
@@ -10,7 +11,7 @@ const emit = defineEmits(['open-studio'])
     <div class="container experience-grid">
       <div class="experience-visual">
         <img
-          src="/images/rings/soberano-2000.jpg"
+          :src="publicAssetUrl('images/rings/soberano-2000.jpg')"
           alt="Anillo Soberano Edición 2000 en oro 14K y zafiro real"
           width="1024"
           height="1024"

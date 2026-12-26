@@ -1,6 +1,7 @@
 <script setup>
 import { ArrowRight } from 'lucide-vue-next'
 import { RINGS_CATALOG } from '../data/ringsCatalog.js'
+import { publicAssetUrl } from '../utils/publicAssetUrl.js'
 
 const emit = defineEmits(['select-category', 'open-modal'])
 
@@ -9,42 +10,42 @@ const featuredBanners = [
     id: 'clasico-1946',
     eyebrow: 'Colección Graduación',
     title: 'Clásico 1946',
-    image: '/images/rings/clasico-1946.jpg',
+    image: publicAssetUrl('images/rings/clasico-1946.jpg'),
     category: 'graduacion'
   },
   {
     id: 'soberano-2000',
     eyebrow: 'Edición Universitaria',
     title: 'Soberano 2000',
-    image: '/images/rings/soberano-2000.jpg',
+    image: publicAssetUrl('images/rings/soberano-2000.jpg'),
     category: 'graduacion'
   },
   {
     id: 'promesa-solitario',
     eyebrow: 'Contigo en tu Boda',
     title: 'Solitario',
-    image: '/images/rings/promesa-solitario.jpg',
+    image: publicAssetUrl('images/rings/promesa-solitario.jpg'),
     category: 'bodas'
   },
   {
     id: 'escudo-heraldico',
     eyebrow: 'Alta Orfebrería',
     title: 'Heráldico',
-    image: '/images/rings/escudo-heraldico.jpg',
+    image: publicAssetUrl('images/rings/escudo-heraldico.jpg'),
     category: 'heraldicos'
   },
   {
     id: 'zamorano-onyx',
     eyebrow: 'Línea Internacional',
     title: 'Zamorano',
-    image: '/images/rings/zamorano-onyx.jpg',
+    image: publicAssetUrl('images/rings/zamorano-onyx.jpg'),
     category: 'internacional'
   },
   {
     id: 'alianza-matrimonio',
     eyebrow: 'Unión Perpetua',
     title: 'Argollas',
-    image: '/images/rings/alianza-matrimonio.jpg',
+    image: publicAssetUrl('images/rings/alianza-matrimonio.jpg'),
     category: 'bodas'
   }
 ]

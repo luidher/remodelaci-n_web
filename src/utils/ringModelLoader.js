@@ -2,6 +2,7 @@ import * as THREE from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { METAL_FINISHES, GEM_STONES } from '../data/ringsCatalog.js'
+import { publicAssetUrl } from './publicAssetUrl.js'
 
 const cachedModelPromises = new Map()
 const sharedLoader = new GLTFLoader()
@@ -11,7 +12,7 @@ const sharedLoader = new GLTFLoader()
  * Returns a fresh cloned THREE.Group ready to receive product-specific materials.
  * Note: Clones share geometry buffers with the cache, so callers should only dispose materials.
  */
-export async function loadNormalizedRingModel(modelUrl = '/models/jewelry.glb') {
+export async function loadNormalizedRingModel(modelUrl = publicAssetUrl('models/jewelry.glb')) {
   if (!cachedModelPromises.has(modelUrl)) {
     const promise = sharedLoader
       .loadAsync(modelUrl)

@@ -10,6 +10,7 @@ import {
   ZoomIn
 } from 'lucide-vue-next'
 import { HERITAGE_TIMELINE, LEGACY_COLLECTIONS } from '../data/ringsCatalog.js'
+import { publicAssetUrl } from '../utils/publicAssetUrl.js'
 
 const archiveDialogRef = ref(null)
 const selectedArchiveIndex = ref(null)
@@ -17,8 +18,8 @@ const selectedArchiveIndex = ref(null)
 const archives = [
   {
     id: 'fecha-historica',
-    jpg: '/images/heritage/fecha-historica-1946.jpg',
-    webp: '/images/heritage/fecha-historica-1946.webp',
+    jpg: publicAssetUrl('images/heritage/fecha-historica-1946.jpg'),
+    webp: publicAssetUrl('images/heritage/fecha-historica-1946.webp'),
     width: 1800,
     height: 646,
     label: 'Archivo 1946',
@@ -28,8 +29,8 @@ const archives = [
   },
   {
     id: 'sello-75',
-    jpg: '/images/heritage/sello-75-aniversario.jpg',
-    webp: '/images/heritage/sello-75-aniversario.webp',
+    jpg: publicAssetUrl('images/heritage/sello-75-aniversario.jpg'),
+    webp: publicAssetUrl('images/heritage/sello-75-aniversario.webp'),
     width: 1200,
     height: 702,
     label: '75 Aniversario',
@@ -39,8 +40,8 @@ const archives = [
   },
   {
     id: 'troquel-1946',
-    jpg: '/images/heritage/troquel-1946.jpg',
-    webp: '/images/heritage/troquel-1946.webp',
+    jpg: publicAssetUrl('images/heritage/troquel-1946.jpg'),
+    webp: publicAssetUrl('images/heritage/troquel-1946.webp'),
     width: 1400,
     height: 993,
     label: 'Diseño 1946',
@@ -50,8 +51,8 @@ const archives = [
   },
   {
     id: 'taller-pulido',
-    jpg: '/images/heritage/taller-pulido.jpg',
-    webp: '/images/heritage/taller-pulido.webp',
+    jpg: publicAssetUrl('images/heritage/taller-pulido.jpg'),
+    webp: publicAssetUrl('images/heritage/taller-pulido.webp'),
     width: 1280,
     height: 690,
     label: 'Taller · Pulido',
@@ -61,8 +62,8 @@ const archives = [
   },
   {
     id: 'taller-orfebreria',
-    jpg: '/images/heritage/taller-orfebreria.jpg',
-    webp: '/images/heritage/taller-orfebreria.webp',
+    jpg: publicAssetUrl('images/heritage/taller-orfebreria.jpg'),
+    webp: publicAssetUrl('images/heritage/taller-orfebreria.webp'),
     width: 1280,
     height: 644,
     label: 'Taller · Orfebrería',
@@ -72,7 +73,7 @@ const archives = [
   },
   {
     id: 'historia-1886',
-    jpg: '/images/heritage/historiad.jpg',
+    jpg: publicAssetUrl('images/heritage/historiad.jpg'),
     webp: null,
     width: 800,
     height: 782,

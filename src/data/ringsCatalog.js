@@ -1,3 +1,5 @@
+import { publicAssetUrl } from '../utils/publicAssetUrl.js'
+
 export const METAL_FINISHES = [
   {
     id: 'gold-14k',
@@ -107,21 +109,21 @@ export const RING_MODELS_3D = [
     id: 'engagement-9mm',
     label: 'Solitario 9mm',
     fileName: 'engagement-9mm.glb',
-    url: '/models/engagement-9mm.glb',
+    url: publicAssetUrl('models/engagement-9mm.glb'),
     hasSeparateGem: false
   },
   {
     id: 'sample-band01',
     label: 'Argolla Clásica',
     fileName: 'sample-band01.glb',
-    url: '/models/sample-band01.glb',
+    url: publicAssetUrl('models/sample-band01.glb'),
     hasSeparateGem: false
   },
   {
     id: 'jewelry',
     label: 'Graduación 3D',
     fileName: 'jewelry.glb',
-    url: '/models/jewelry.glb',
+    url: publicAssetUrl('models/jewelry.glb'),
     hasSeparateGem: true
   }
 ]
@@ -138,7 +140,7 @@ export const RINGS_CATALOG = [
     categoryLabel: 'Graduación · Diversificado',
     badge: 'Edición Histórica',
     year: '1946',
-    image: '/images/rings/clasico-1946.jpg',
+    image: publicAssetUrl('images/rings/clasico-1946.jpg'),
     imageAlt:
       'Anillo de graduación Clásico Fundador 1946 en oro amarillo 10K con piedra cabujón rubí carmesí sobre terciopelo azul marino',
     metalId: 'gold-10k',
@@ -157,7 +159,7 @@ export const RINGS_CATALOG = [
     categoryLabel: 'Graduación · Universitarios',
     badge: 'Más Solicitado',
     year: '2000',
-    image: '/images/rings/soberano-2000.jpg',
+    image: publicAssetUrl('images/rings/soberano-2000.jpg'),
     imageAlt:
       'Anillo universitario Soberano Edición 2000 en oro amarillo 14K con laureles académicos y gema zafiro azul real',
     metalId: 'gold-14k',
@@ -176,7 +178,7 @@ export const RINGS_CATALOG = [
     categoryLabel: 'Graduación · High School',
     badge: 'Contemporáneo',
     year: '2026',
-    image: '/images/rings/imperial-highschool.jpg',
+    image: publicAssetUrl('images/rings/imperial-highschool.jpg'),
     imageAlt:
       'Anillo High School en oro blanco 14K con piedra zafiro azul profundo en corte cojín y hombros arquitectónicos',
     metalId: 'white-gold',
@@ -195,7 +197,7 @@ export const RINGS_CATALOG = [
     categoryLabel: 'Internacionales · Zamorano',
     badge: 'Emblema Incrustado',
     year: '1970',
-    image: '/images/rings/zamorano-onyx.jpg',
+    image: publicAssetUrl('images/rings/zamorano-onyx.jpg'),
     imageAlt:
       'Anillo académico Zamorano en oro amarillo 14K con mesa plana de ónix negro e incrustación de laureles en oro',
     metalId: 'gold-14k',
@@ -214,7 +216,7 @@ export const RINGS_CATALOG = [
     categoryLabel: 'Heráldicos · Linaje',
     badge: 'Alta Orfebrería',
     year: '1886',
-    image: '/images/rings/escudo-heraldico.jpg',
+    image: publicAssetUrl('images/rings/escudo-heraldico.jpg'),
     imageAlt:
       'Anillo sello heráldico en oro amarillo 18K con escudo coronado grabado en relieve sobre terciopelo azul marino',
     metalId: 'gold-14k',
@@ -234,7 +236,7 @@ export const RINGS_CATALOG = [
     categoryLabel: 'Bodas · Compromiso',
     badge: 'Alta Joyería',
     year: '1988',
-    image: '/images/rings/promesa-solitario.jpg',
+    image: publicAssetUrl('images/rings/promesa-solitario.jpg'),
     imageAlt:
       'Anillo de compromiso solitario en oro blanco 18K con diamante brillante en seis uñas sobre seda azul noche',
     metalId: 'white-gold',
@@ -253,7 +255,7 @@ export const RINGS_CATALOG = [
     categoryLabel: 'Bodas · Argollas',
     badge: 'Par de Argollas',
     year: '1988',
-    image: '/images/rings/alianza-matrimonio.jpg',
+    image: publicAssetUrl('images/rings/alianza-matrimonio.jpg'),
     imageAlt:
       'Par de argollas de matrimonio en oro amarillo 18K con centro satinado, biseles pulidos y canal pavé',
     metalId: 'gold-14k',
