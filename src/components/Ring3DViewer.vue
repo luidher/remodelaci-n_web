@@ -346,14 +346,38 @@ onBeforeUnmount(() => {
       <span v-else>360° Interactivo · Arrastra para girar</span>
     </div>
 
-    <div v-if="!compact" class="viewer-presets" role="group" aria-label="Ángulos rápidos del anillo">
-      <button type="button" class="preset-btn" @click="setPresetView('front')">Frontal</button>
-      <button type="button" class="preset-btn" @click="setPresetView('side')">Perfil</button>
-      <button type="button" class="preset-btn" @click="setPresetView('top')">Superior</button>
-      <button type="button" class="preset-btn" @click="setPresetView('back')">Interior</button>
+    <div v-if="!compact" class="viewer-bottom-bar">
+      <div class="viewer-presets" role="group" aria-label="Ángulos rápidos del anillo">
+        <button type="button" class="preset-btn" @click="setPresetView('front')">Frontal</button>
+        <button type="button" class="preset-btn" @click="setPresetView('side')">Perfil</button>
+        <button type="button" class="preset-btn" @click="setPresetView('top')">Superior</button>
+        <button type="button" class="preset-btn" @click="setPresetView('back')">Interior</button>
+      </div>
+
+      <div class="viewer-toolbar" role="group" aria-label="Controles de visualización 3D">
+        <button
+          type="button"
+          class="tool-btn"
+          :aria-label="autoRotate ? 'Pausar rotación automática' : 'Reanudar rotación automática'"
+          :aria-pressed="autoRotate"
+          @click="toggleAutoRotate"
+        >
+          <Pause v-if="autoRotate" :size="16" aria-hidden="true" />
+          <Play v-else :size="16" aria-hidden="true" />
+        </button>
+        <button type="button" class="tool-btn" aria-label="Acercar anillo" @click="zoomBy(0.84)">
+          <ZoomIn :size="16" aria-hidden="true" />
+        </button>
+        <button type="button" class="tool-btn" aria-label="Alejar anillo" @click="zoomBy(1.18)">
+          <ZoomOut :size="16" aria-hidden="true" />
+        </button>
+        <button type="button" class="tool-btn" aria-label="Restablecer vista 360°" @click="resetView">
+          <RotateCcw :size="16" aria-hidden="true" />
+        </button>
+      </div>
     </div>
 
-    <div class="viewer-toolbar" role="group" aria-label="Controles de visualización 3D">
+    <div v-else class="viewer-toolbar" role="group" aria-label="Controles de visualización 3D">
       <button
         type="button"
         class="tool-btn"
@@ -380,6 +404,7 @@ onBeforeUnmount(() => {
 <style scoped>
 .viewer-shell {
   position: relative;
+  container-type: inline-size;
   inline-size: 100%;
   block-size: 100%;
   min-block-size: 22rem;
@@ -469,13 +494,30 @@ onBeforeUnmount(() => {
   inset-inline-start: 0.85rem;
 }
 
-.viewer-presets {
+.viewer-bottom-bar {
   position: absolute;
   inset-block-end: 0.85rem;
-  inset-inline-start: 0.85rem;
+  inset-inline: 0.85rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.viewer-bottom-bar > * {
+  pointer-events: auto;
+}
+
+.viewer-presets {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem;
+}
+
+.viewer-bottom-bar .viewer-toolbar {
+  position: static;
 }
 
 .preset-btn {
@@ -522,5 +564,39 @@ onBeforeUnmount(() => {
 .tool-btn:hover {
   background: rgba(201, 161, 59, 0.26);
   transform: translateY(-1px);
+}
+
+@container (max-width: 30rem) {
+  .viewer-badge:not(.is-compact-badge) {
+    inset-block-start: 0.6rem;
+    inset-inline-start: 0.6rem;
+    max-inline-size: calc(100% - 1.2rem);
+    padding: 0.3rem 0.6rem;
+    font-size: 0.7rem;
+  }
+
+  .viewer-bottom-bar {
+    inset-block-end: 0.65rem;
+    inset-inline: 0.6rem;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .viewer-presets {
+    justify-content: center;
+    gap: 0.3rem;
+  }
+
+  .preset-btn {
+    min-block-size: 1.95rem;
+    padding: 0.2rem 0.52rem;
+    font-size: 0.72rem;
+  }
+
+  .viewer-bottom-bar .viewer-toolbar {
+    justify-content: center;
+    gap: 0.4rem;
+  }
 }
 </style>
